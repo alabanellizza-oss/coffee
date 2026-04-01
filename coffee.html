@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A cute coffee date proposal for nini" />
+    <title>Coffee Date Proposal ☕💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFC0CB;
+            font-family: 'Nunito', 'Segoe UI', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating background hearts */
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 1.4rem;
+            opacity: 0.15;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.15;
+            }
+
+            90% {
+                opacity: 0.15;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            z-index: 10;
+            padding: 2rem;
+            text-align: center;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .container.hidden {
+            opacity: 0;
+            transform: scale(0.9);
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* Header */
+        h1#header {
+            font-size: clamp(1.6rem, 4vw, 2.6rem);
+            font-weight: 900;
+            color: #a83264;
+            text-shadow: 0 2px 10px rgba(168, 50, 100, 0.18);
+            line-height: 1.3;
+            animation: pulse 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.03);
+            }
+        }
+
+        /* GIF */
+        .gif-wrapper {
+            width: min(340px, 85vw);
+            aspect-ratio: 1 / 1;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow:
+                0 8px 32px rgba(168, 50, 100, 0.22),
+                0 2px 8px rgba(0, 0, 0, 0.08);
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            background: #fff5f7;
+        }
+
+        .gif-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            transition:
+                all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 0.25s ease;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
+            outline: none;
+        }
+
+        .btn:active {
+            transform: scale(0.96) !important;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: #fff;
+            font-size: 1.3rem;
+            padding: 1rem 2.8rem;
+        }
+
+        #yesBtn:hover {
+            background: linear-gradient(135deg, #ff85b1, #d94f78);
+            box-shadow: 0 6px 28px rgba(196, 69, 105, 0.4);
+            transform: scale(1.06);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #e0e0e0, #bcbcbc);
+            color: #555;
+            font-size: 1rem;
+            padding: 0.8rem 2rem;
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #d4d4d4, #afafaf);
+        }
+
+        /* ===== Success state ===== */
+        .success-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            z-index: 10;
+            padding: 2rem;
+            text-align: center;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .success-container.visible {
+            display: flex;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        h1#successHeader {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            font-weight: 900;
+            color: #a83264;
+            animation: bounce 0.6s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+
+            to {
+                transform: translateY(-12px);
+            }
+        }
+
+        .success-subtext {
+            font-size: clamp(1rem, 2.5vw, 1.5rem);
+            font-weight: 700;
+            color: #c44569;
+            opacity: 0.85;
+        }
+
+        /* ===== Confetti / Hearts burst ===== */
+        .confetti-canvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 480px) {
+            .gif-wrapper {
+                width: 75vw;
+            }
+
+            .buttons {
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating background hearts -->
+    <div class="bg-hearts" id="bgHearts"></div>
+
+    <!-- Asking state -->
+    <div class="container" id="askContainer">
+        <h1 id="header">Will you go on a coffee date<br />with nini? ☕💕</h1>
+
+        <div class="gif-wrapper">
+            <img id="proposalGif" src="https://media.tenor.com/oAksZp0sJlEAAAAM/pleading-face-emoji-pleading.gif"
+                alt="Cute pleading face" />
+        </div>
+
+        <div class="buttons" id="buttonsRow">
+            <button class="btn" id="yesBtn" onclick="onYes()">Yes 💖</button>
+            <button class="btn" id="noBtn" onclick="onNo()">No 😢</button>
+        </div>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-container" id="successContainer">
+        <h1 id="successHeader">Yaaay!!! 🎉💕☕</h1>
+        <div class="gif-wrapper">
+            <img id="successGif" src="https://media.tenor.com/NXvU9jbBUGMAAAAM/happy-cute.gif"
+                alt="Happy celebration" />
+        </div>
+        <p class="success-subtext">I knew you'd say yes! 🥰<br />See you at the café!</p>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+    <script>
+        // ────────── Background hearts ──────────
+        (function spawnBgHearts() {
+            const container = document.getElementById('bgHearts');
+            const hearts = ['💕', '❤️', '💗', '☕', '💖', '🩷'];
+            for (let i = 0; i < 18; i++) {
+                const span = document.createElement('span');
+                span.classList.add('bg-heart');
+                span.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                span.style.left = `${Math.random() * 100}%`;
+                span.style.animationDuration = `${8 + Math.random() * 14}s`;
+                span.style.animationDelay = `${Math.random() * 12}s`;
+                span.style.fontSize = `${1 + Math.random() * 1.6}rem`;
+                container.appendChild(span);
+            }
+        })();
+
+        // ────────── State ──────────
+        let noClickCount = 0;
+        let yesScale = 1;
+
+        const noPhrases = [
+            'Are you sure? 🥺',
+            'Really?? 😭',
+            'Think again! 🤔',
+            'Puh-lease? 🙏',
+            "Don't do this to me 😩",
+            'I'll cry... 😢',
+      'Pretty please? 🌸',
+            'With a cherry on top?? 🍒',
+            'You're breaking my heart 💔',
+      'FINAL ANSWER?! 😱',
+            'Okay fine… just kidding, click Yes! 😏',
+        ];
+
+        // ────────── No button logic ──────────
+        function onNo() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            // Cycle through phrases
+            noBtn.textContent = noPhrases[Math.min(noClickCount, noPhrases.length - 1)];
+
+            noClickCount++;
+
+            // Grow "Yes" dramatically
+            yesScale += 0.4;
+            const yesFontSize = 1.3 + noClickCount * 0.35;
+            const yesPaddingV = 1 + noClickCount * 0.3;
+            const yesPaddingH = 2.8 + noClickCount * 0.7;
+
+            yesBtn.style.fontSize = `${yesFontSize}rem`;
+            yesBtn.style.padding = `${yesPaddingV}rem ${yesPaddingH}rem`;
+
+            // Shrink "No" a little
+            const noFontSize = Math.max(0.55, 1 - noClickCount * 0.06);
+            const noPaddingV = Math.max(0.3, 0.8 - noClickCount * 0.06);
+            const noPaddingH = Math.max(0.6, 2 - noClickCount * 0.15);
+
+            noBtn.style.fontSize = `${noFontSize}rem`;
+            noBtn.style.padding = `${noPaddingV}rem ${noPaddingH}rem`;
+            noBtn.style.opacity = Math.max(0.4, 1 - noClickCount * 0.07);
+
+            // Small shake on the No button
+            noBtn.style.animation = 'none';
+            noBtn.offsetHeight; // reflow
+            noBtn.style.animation = 'shake 0.35s ease';
+        }
+
+        // Shake keyframes injected dynamically
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        20% { transform: translateX(-6px) rotate(-2deg); }
+        40% { transform: translateX(6px) rotate(2deg); }
+        60% { transform: translateX(-4px) rotate(-1deg); }
+        80% { transform: translateX(4px) rotate(1deg); }
+      }
+    `;
+        document.head.appendChild(shakeStyle);
+
+        // ────────── Yes button logic ──────────
+        function onYes() {
+            const askContainer = document.getElementById('askContainer');
+            const successContainer = document.getElementById('successContainer');
+
+            askContainer.classList.add('hidden');
+
+            setTimeout(() => {
+                successContainer.classList.add('visible');
+                launchConfetti();
+                burstHearts();
+            }, 500);
+        }
+
+        // ────────── Confetti Canvas ──────────
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const confettiColors = [
+                '#ff6b9d', '#c44569', '#ffd700', '#ff85b1',
+                '#ff4081', '#e91e63', '#f48fb1', '#ffb6c1',
+                '#ff69b4', '#ff1493', '#ffc0cb', '#ffa07a',
+            ];
+
+            const particles = [];
+            const heartEmojis = ['💖', '💕', '❤️', '☕', '🎉', '🩷', '✨', '💗'];
+
+            // Create confetti particles
+            for (let i = 0; i < 200; i++) {
+                particles.push({
+                    x: canvas.width / 2 + (Math.random() - 0.5) * 100,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 18,
+                    vy: -Math.random() * 20 - 4,
+                    color: confettiColors[Math.floor(Math.random() * confettiColors.length)],
+                    size: Math.random() * 8 + 3,
+                    rotation: Math.random() * 360,
+                    rotationSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.25 + Math.random() * 0.15,
+                    opacity: 1,
+                    type: Math.random() > 0.7 ? 'emoji' : 'rect',
+                    emoji: heartEmojis[Math.floor(Math.random() * heartEmojis.length)],
+                });
+            }
+
+            let frame = 0;
+            const maxFrames = 260;
+
+            function animate() {
+                frame++;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p) => {
+                    p.x += p.vx;
+                    p.vy += p.gravity;
+                    p.y += p.vy;
+                    p.vx *= 0.99;
+                    p.rotation += p.rotationSpeed;
+
+                    if (frame > maxFrames - 60) {
+                        p.opacity -= 0.018;
+                    }
+
+                    if (p.opacity <= 0) return;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.globalAlpha = Math.max(0, p.opacity);
+
+                    if (p.type === 'emoji') {
+                        ctx.font = `${p.size * 2.5}px serif`;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(p.emoji, 0, 0);
+                    } else {
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    }
+
+                    ctx.restore();
+                });
+
+                if (frame < maxFrames) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+
+            animate();
+        }
+
+        // ────────── Heart burst (DOM-based) ──────────
+        function burstHearts() {
+            const emojis = ['💖', '💕', '❤️', '☕', '🩷', '✨', '💗', '🎉'];
+            for (let i = 0; i < 30; i++) {
+                const el = document.createElement('span');
+                el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                el.style.cssText = `
+          position: fixed;
+          left: ${Math.random() * 100}vw;
+          top: ${Math.random() * 100}vh;
+          font-size: ${1.2 + Math.random() * 2.4}rem;
+          pointer-events: none;
+          z-index: 200;
+          animation: heartBurst ${1.5 + Math.random() * 2}s ease forwards;
+          opacity: 0;
+        `;
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 4000);
+            }
+        }
+
+        // Heart burst animation
+        const heartBurstStyle = document.createElement('style');
+        heartBurstStyle.textContent = `
+      @keyframes heartBurst {
+        0% {
+          opacity: 0;
+          transform: scale(0) translateY(0);
+        }
+        20% {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.6) translateY(-80px);
+        }
+      }
+    `;
+        document.head.appendChild(heartBurstStyle);
+
+        // ────────── Resize handler ──────────
+        window.addEventListener('resize', () => {
+            const canvas = document.getElementById('confettiCanvas');
+            if (canvas) {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+        });
+    </script>
+</body>
+
+</html>
